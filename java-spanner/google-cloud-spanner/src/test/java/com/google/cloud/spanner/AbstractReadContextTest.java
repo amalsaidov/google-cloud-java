@@ -186,10 +186,7 @@ public class AbstractReadContextTest {
     ExecuteSqlRequest request =
         context
             .getExecuteSqlRequestBuilder(
-                Statement.of("SELECT FOO FROM BAR"),
-                QueryMode.NORMAL,
-                Options.fromQueryOptions(),
-                true)
+                Statement.of("SELECT FOO FROM BAR"), QueryMode.NORMAL, Options.fromQueryOptions())
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getQueryOptions()).isEqualTo(defaultQueryOptions);
@@ -208,8 +205,7 @@ public class AbstractReadContextTest {
                             .build())
                     .build(),
                 QueryMode.NORMAL,
-                Options.fromQueryOptions(),
-                true)
+                Options.fromQueryOptions())
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getQueryOptions().getOptimizerVersion()).isEqualTo("2.0");
@@ -270,8 +266,7 @@ public class AbstractReadContextTest {
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.priority(RpcPriority.MEDIUM)),
-            false);
+            Options.fromQueryOptions(Options.priority(RpcPriority.MEDIUM)));
     assertEquals(Priority.PRIORITY_MEDIUM, request.getRequestOptions().getPriority());
   }
 
@@ -281,8 +276,7 @@ public class AbstractReadContextTest {
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.dataBoostEnabled(true)),
-            false);
+            Options.fromQueryOptions(Options.dataBoostEnabled(true)));
     assertTrue(request.getDataBoostEnabled());
   }
 
@@ -332,16 +326,14 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.of("insert into test (id) values (1)"),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(),
-                false)
+                Options.fromUpdateOptions())
             .getLastStatement());
     assertTrue(
         context
             .getExecuteSqlRequestBuilder(
                 Statement.of("insert into test (id) values (1)"),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.lastStatement()),
-                false)
+                Options.fromUpdateOptions(Options.lastStatement()))
             .getLastStatement());
   }
 
@@ -367,8 +359,7 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.newBuilder("SELECT FOO FROM BAR").build(),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")),
-                false)
+                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")))
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getRequestOptions().getRequestTag())
@@ -398,8 +389,7 @@ public class AbstractReadContextTest {
             .getExecuteSqlRequestBuilder(
                 Statement.newBuilder("SELECT FOO FROM BAR").build(),
                 QueryMode.NORMAL,
-                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")),
-                false)
+                Options.fromUpdateOptions(Options.tag("app=spanner,env=test,action=query")))
             .build();
     assertThat(request.getSql()).isEqualTo("SELECT FOO FROM BAR");
     assertThat(request.getRequestOptions().getRequestTag())
@@ -475,8 +465,7 @@ public class AbstractReadContextTest {
         context.getExecuteSqlRequestBuilder(
             Statement.of("SELECT * FROM FOO"),
             QueryMode.NORMAL,
-            Options.fromQueryOptions(Options.directedRead(DIRECTED_READ_OPTIONS)),
-            false);
+            Options.fromQueryOptions(Options.directedRead(DIRECTED_READ_OPTIONS)));
     assertEquals(DIRECTED_READ_OPTIONS, request.getDirectedReadOptions());
   }
 
